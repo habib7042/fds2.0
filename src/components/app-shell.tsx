@@ -36,16 +36,33 @@ export function AppShell() {
   const accountNumber = memberMatch?.[1]
   const isAdmin = pathname.startsWith("/admin")
 
-  const items = accountNumber
+  // Remember the signed-in panel so public pages (e.g. /policy) still offer
+  // a way back to it. Previously the nav switched to the public হোম/নীতিমালা
+  // set on /policy, stranding the user: হোম is the login page, which felt
+  // like being logged out. This only reads the session keys — it never
+  // clears them.
+  const [session, setSession] = useState<{ admin: boolean; memberAccount: string | null }>({
+    admin: false,
+    memberAccount: null,
+  })
+  useEffect(() => {
+    setSession({
+      admin: !!localStorage.getItem("adminToken"),
+      memberAccount: localStorage.getItem("memberAccount"),
+    })
+  }, [pathname])
+
+  const panelAccount = accountNumber || (!isAdmin && !session.admin ? session.memberAccount : null)
+  const items = panelAccount
     ? [
-        { href: `/member/${accountNumber}`, label: "ড্যাশবোর্ড", icon: LayoutDashboard, active: pathname === `/member/${accountNumber}` },
-        { href: `/member/${accountNumber}/community`, label: "কমিউনিটি", icon: MessagesSquare, active: pathname.includes("/community") },
+        { href: `/member/${panelAccount}`, label: "ড্যাশবোর্ড", icon: LayoutDashboard, active: pathname === `/member/${panelAccount}` },
+        { href: `/member/${panelAccount}/community`, label: "কমিউনিটি", icon: MessagesSquare, active: pathname.includes("/community") },
         { href: "/policy", label: "নীতিমালা", icon: FileText, active: pathname === "/policy" },
         { href: "/", label: "হোম", icon: Home, active: pathname === "/" },
       ]
-    : isAdmin
+    : isAdmin || session.admin
       ? [
-          { href: "/admin", label: "অ্যাডমিন", icon: ShieldCheck, active: true },
+          { href: "/admin", label: "অ্যাডমিন", icon: ShieldCheck, active: isAdmin },
           { href: "/policy", label: "নীতিমালা", icon: FileText, active: pathname === "/policy" },
           { href: "/", label: "হোম", icon: Home, active: pathname === "/" },
         ]

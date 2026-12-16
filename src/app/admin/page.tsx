@@ -157,6 +157,16 @@ export default function AdminDashboard() {
       memberId: ""
   })
 
+  const [matrixEdit, setMatrixEdit] = useState<{
+    member: Member
+    month: string
+    monthName: string
+    year: number
+    existingAmount: number | null
+  } | null>(null)
+  const [matrixAmount, setMatrixAmount] = useState("")
+  const [matrixSaving, setMatrixSaving] = useState(false)
+  const [matrixError, setMatrixError] = useState("")
   const [selectedYear, setSelectedYear] = useState<number>(new Date().getFullYear())
   const [selectedMonth, setSelectedMonth] = useState<string>("all")
   const [generatingPDF, setGeneratingPDF] = useState<string | null>(null)
@@ -399,6 +409,80 @@ export default function AdminDashboard() {
     }
   }
 
+  // Payment-matrix cell editing: blank cells create a contribution through
+  // the existing POST /api/admin/contributions endpoint (same one the
+  // "চাঁদা যোগ" dialog uses, including its SMS notification). That endpoint
+  // rejects a duplicate member+month+year and there is no update endpoint,
+  // so an already-paid cell is shown read-only here.
+  const openMatrixCell = (
+    member: Member,
+    monthInfo: { month: string; monthName: string; year: number },
+    paid?: Contribution
+  ) => {
+    const latest = [...member.contributions].sort(
+      (a, b) => b.year - a.year || b.month.localeCompare(a.month)
+    )[0]
+    setMatrixEdit({
+      member,
+      month: monthInfo.month,
+      monthName: monthInfo.monthName,
+      year: monthInfo.year,
+      existingAmount: paid ? paid.amount : null,
+    })
+    // Prefill: existing amount, else the member's latest amount, else the
+    // standard monthly contribution (1000, per the policy page).
+    setMatrixAmount(String(paid ? paid.amount : latest ? latest.amount : 1000))
+    setMatrixError("")
+  }
+
+  const handleMatrixSave = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!matrixEdit || matrixEdit.existingAmount !== null) return
+    const amount = parseFloat(matrixAmount)
+    if (!amount || amount <= 0) {
+      setMatrixError("সঠিক পরিমাণ দিন")
+      return
+    }
+    setMatrixSaving(true)
+    setMatrixError("")
+    try {
+      const token = localStorage.getItem("adminToken")
+      const response = await fetch("/api/admin/contributions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          memberId: matrixEdit.member.id,
+          month: matrixEdit.month,
+          year: matrixEdit.year,
+          amount,
+          description: "",
+        }),
+      })
+      if (response.ok) {
+        toast.success(`${matrixEdit.member.name} — ${matrixEdit.monthName} ${toBengaliNumber(matrixEdit.year)} চাঁদা জমা হয়েছে`)
+        setMatrixEdit(null)
+        fetchMembers()
+      } else {
+        const data = await response.json().catch(() => ({}))
+        if (response.status === 400 && String(data.error || "").includes("already exists")) {
+          setMatrixError("এই মাসের চাঁদা ইতিমধ্যে জমা আছে")
+          fetchMembers()
+        } else if (response.status === 401) {
+          setMatrixError("লগইন মেয়াদ শেষ — আবার লগইন করুন")
+        } else {
+          setMatrixError("চাঁদা জমা করা যায়নি, আবার চেষ্টা করুন")
+        }
+      }
+    } catch (err) {
+      setMatrixError("নেটওয়ার্ক ত্রুটি — আবার চেষ্টা করুন")
+    } finally {
+      setMatrixSaving(false)
+    }
+  }
+
   const handleCreatePoll = async (e: React.FormEvent) => {
     e.preventDefault()
     try {
@@ -483,8 +567,8 @@ export default function AdminDashboard() {
     return months[month] || month
   }
 
-  const getFilteredMonths = () => {
-    const months = []
+  const getFilteredMonths = (): { month: string; year: number; monthName: string; key: string }[] => {
+    const months: { month: string; year: number; monthName: string; key: string }[] = []
     const currentYear = selectedYear || new Date().getFullYear()
     const startMonth = selectedMonth && selectedMonth !== "all" ? parseInt(selectedMonth) : 1
     const endMonth = selectedMonth && selectedMonth !== "all" ? parseInt(selectedMonth) : 12
@@ -1015,40 +1099,40 @@ export default function AdminDashboard() {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card className="overflow-hidden border-none hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 text-white ring-1 ring-white/30 ring-inset shadow-xl shadow-blue-600/25">
+          <Card className="overflow-hidden border-none hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-800 text-white ring-1 ring-white/30 ring-inset shadow-xl shadow-blue-600/25">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-blue-50/90">মোট সদস্য</CardTitle>
-              <Users className="h-4 w-4 text-blue-500" />
+              <CardTitle className="text-sm font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.35)]">মোট সদস্য</CardTitle>
+              <Users className="h-9 w-9 rounded-xl bg-white/20 p-2 text-white ring-1 ring-white/30" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-extrabold text-white">{toBengaliNumber(members.length)}</div>
+              <div className="text-3xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]">{toBengaliNumber(members.length)}</div>
             </CardContent>
           </Card>
-          <Card className="overflow-hidden border-none hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 bg-gradient-to-br from-emerald-400 via-emerald-600 to-teal-700 text-white ring-1 ring-white/30 ring-inset shadow-xl shadow-emerald-600/25">
+          <Card className="overflow-hidden border-none hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 text-white ring-1 ring-white/30 ring-inset shadow-xl shadow-emerald-600/25">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-emerald-50/90">মোট তহবিল</CardTitle>
-              <Wallet className="h-4 w-4 text-green-600" />
+              <CardTitle className="text-sm font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.35)]">মোট তহবিল</CardTitle>
+              <Wallet className="h-9 w-9 rounded-xl bg-white/20 p-2 text-white ring-1 ring-white/30" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-extrabold text-white">৳{toBengaliNumber(getTotalFund().toFixed(2))}</div>
+              <div className="text-3xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]">৳{toBengaliNumber(getTotalFund().toFixed(2))}</div>
             </CardContent>
           </Card>
-          <Card className="overflow-hidden border-none hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 bg-gradient-to-br from-violet-500 via-purple-600 to-fuchsia-700 text-white ring-1 ring-white/30 ring-inset shadow-xl shadow-purple-600/25">
+          <Card className="overflow-hidden border-none hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 bg-gradient-to-br from-violet-600 via-purple-700 to-fuchsia-800 text-white ring-1 ring-white/30 ring-inset shadow-xl shadow-purple-600/25">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-purple-50/90">জমা (চলতি মাস)</CardTitle>
-              <TrendingUp className="h-4 w-4 text-purple-500" />
+              <CardTitle className="text-sm font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.35)]">জমা (চলতি মাস)</CardTitle>
+              <TrendingUp className="h-9 w-9 rounded-xl bg-white/20 p-2 text-white ring-1 ring-white/30" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-extrabold text-white">৳{toBengaliNumber(getPaymentStats().totalAmount)}</div>
+              <div className="text-3xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]">৳{toBengaliNumber(getPaymentStats().totalAmount)}</div>
             </CardContent>
           </Card>
-           <Card className="overflow-hidden border-none hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 bg-gradient-to-br from-rose-400 via-rose-500 to-red-600 text-white ring-1 ring-white/30 ring-inset shadow-xl shadow-rose-600/25">
+           <Card className="overflow-hidden border-none hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 bg-gradient-to-br from-rose-500 via-rose-600 to-red-700 text-white ring-1 ring-white/30 ring-inset shadow-xl shadow-rose-600/25">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-rose-50/90">বকেয়া সদস্য</CardTitle>
-              <AlertCircle className="h-4 w-4 text-red-500" />
+              <CardTitle className="text-sm font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.35)]">বকেয়া সদস্য</CardTitle>
+              <AlertCircle className="h-9 w-9 rounded-xl bg-white/20 p-2 text-white ring-1 ring-white/30" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-extrabold text-white">{toBengaliNumber(getPaymentStats().unpaidMembers)}</div>
+              <div className="text-3xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]">{toBengaliNumber(getPaymentStats().unpaidMembers)}</div>
             </CardContent>
           </Card>
         </div>
@@ -1162,6 +1246,7 @@ export default function AdminDashboard() {
             <Card>
               <CardHeader>
                 <CardTitle>পেমেন্ট ম্যাট্রিক্স</CardTitle>
+                <p className="text-xs text-muted-foreground">ফাঁকা ঘরে চাপ দিলে ওই মাসের চাঁদা সরাসরি জমা দেওয়া যাবে</p>
                 <div className="flex flex-wrap gap-2 mt-2">
                    <Select value={selectedYear.toString()} onValueChange={(v) => setSelectedYear(parseInt(v))}>
                       <SelectTrigger className="w-[100px]">
@@ -1214,11 +1299,25 @@ export default function AdminDashboard() {
                         {getFilteredMonths().map(m => {
                           const paid = member.contributions.find(c => c.month === m.month && c.year === m.year)
                           return (
-                            <TableCell key={m.key} className="text-center p-2">
+                            <TableCell key={m.key} className="text-center p-1.5">
                               {paid ? (
-                                <div className="bg-green-100 text-green-700 rounded text-xs py-1">৳{toBengaliNumber(paid.amount)}</div>
+                                <button
+                                  type="button"
+                                  onClick={() => openMatrixCell(member, m, paid)}
+                                  aria-label={`${member.name} ${m.monthName} ${m.year} জমা ৳${paid.amount}`}
+                                  className="min-h-[44px] w-full rounded-xl bg-emerald-100 px-1 py-2 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200 transition hover:bg-emerald-200 active:scale-95 dark:bg-emerald-500/20 dark:text-emerald-200 dark:ring-emerald-400/30"
+                                >
+                                  ৳{toBengaliNumber(paid.amount)}
+                                </button>
                               ) : (
-                                <div className="bg-red-50 text-red-300 rounded text-xs py-1">-</div>
+                                <button
+                                  type="button"
+                                  onClick={() => openMatrixCell(member, m)}
+                                  aria-label={`${member.name} ${m.monthName} ${m.year} চাঁদা যোগ করুন`}
+                                  className="min-h-[44px] w-full rounded-xl border border-dashed border-rose-300 bg-rose-50 px-1 py-2 text-xs font-semibold text-rose-500 transition hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-700 active:scale-95 dark:border-rose-400/40 dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-emerald-500/15 dark:hover:text-emerald-200"
+                                >
+                                  + যোগ
+                                </button>
                               )}
                             </TableCell>
                           )
@@ -1653,6 +1752,70 @@ export default function AdminDashboard() {
               <Button type="submit">জমা দিন</Button>
             </DialogFooter>
           </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Payment matrix cell dialog */}
+      <Dialog open={!!matrixEdit} onOpenChange={(open) => { if (!open) setMatrixEdit(null) }}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>
+              {matrixEdit?.existingAmount !== null && matrixEdit ? "জমা করা চাঁদা" : "চাঁদা জমা দিন"}
+            </DialogTitle>
+            <DialogDescription>
+              {matrixEdit && (
+                <>
+                  {matrixEdit.member.name} ({toBengaliNumber(matrixEdit.member.accountNumber)}) —{" "}
+                  {matrixEdit.monthName} {toBengaliNumber(matrixEdit.year)}
+                </>
+              )}
+            </DialogDescription>
+          </DialogHeader>
+          {matrixEdit?.existingAmount !== null && matrixEdit ? (
+            <div className="space-y-4">
+              <div className="rounded-2xl bg-emerald-50 px-4 py-3 text-center text-2xl font-extrabold text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-200 dark:ring-emerald-400/30">
+                ৳{toBengaliNumber(matrixEdit.existingAmount)}
+              </div>
+              <p className="text-sm text-muted-foreground">
+                এই মাসের চাঁদা ইতিমধ্যে জমা আছে। জমা করা পরিমাণ বদলানোর সুবিধা এখনো নেই, তাই এটি শুধু দেখা যাবে।
+              </p>
+              <DialogFooter>
+                <Button type="button" variant="outline" onClick={() => setMatrixEdit(null)}>বন্ধ করুন</Button>
+              </DialogFooter>
+            </div>
+          ) : (
+            <form onSubmit={handleMatrixSave} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="matrix-amount">পরিমাণ (টাকা)</Label>
+                <Input
+                  id="matrix-amount"
+                  type="number"
+                  inputMode="decimal"
+                  min="1"
+                  step="any"
+                  autoFocus
+                  value={matrixAmount}
+                  onChange={(e) => setMatrixAmount(e.target.value)}
+                  required
+                />
+                <p className="text-xs text-muted-foreground">সেভ করলে সদস্যকে SMS-এ জানানো হবে (মোবাইল নম্বর থাকলে)।</p>
+              </div>
+              {matrixError && (
+                <Alert variant="destructive">
+                  <AlertCircle className="h-4 w-4" />
+                  <AlertDescription>{matrixError}</AlertDescription>
+                </Alert>
+              )}
+              <DialogFooter className="gap-2">
+                <Button type="button" variant="outline" onClick={() => setMatrixEdit(null)} disabled={matrixSaving}>
+                  বাতিল
+                </Button>
+                <Button type="submit" disabled={matrixSaving}>
+                  {matrixSaving ? "সেভ হচ্ছে..." : "জমা দিন"}
+                </Button>
+              </DialogFooter>
+            </form>
+          )}
         </DialogContent>
       </Dialog>
 

@@ -195,8 +195,12 @@
   }
 }
 
-@layer utilities {
-  /* Frosted glossy panel */
+@layer components {
+  /* Frosted glossy panel. In the components layer (not utilities) so that
+     explicit bg-* utilities on the same element — e.g. the gradient stat
+     cards in the admin panel — override this background instead of being
+     wiped by the `background` shorthand, which left white text unreadable
+     on a near-white card. */
   .glass {
     background: var(--card);
     backdrop-filter: blur(16px) saturate(1.5);
@@ -211,6 +215,9 @@
     border: 1px solid var(--border);
     box-shadow: var(--glass-highlight), var(--glass-shadow);
   }
+}
+
+@layer utilities {
   /* Gradient surfaces with a top sheen */
   .gloss-primary {
     background-image:

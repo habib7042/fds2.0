@@ -1,6 +1,8 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
@@ -13,6 +15,7 @@ import {
   Eye,
   Building2,
   Handshake,
+  ArrowLeft,
   Calculator,
   Star
 } from "lucide-react"
@@ -20,9 +23,19 @@ import {
 export default function PolicyPage() {
   const [mounted, setMounted] = useState(false)
   const [memberCount, setMemberCount] = useState<string | null>(null)
+  // Where "back" should return to. Reading the session keys only — visiting
+  // this page must never clear them or log the user out.
+  const [panelHref, setPanelHref] = useState<string | null>(null)
+  const router = useRouter()
 
   useEffect(() => {
     setMounted(true)
+    if (localStorage.getItem("adminToken")) {
+      setPanelHref("/admin")
+    } else {
+      const memberAccount = localStorage.getItem("memberAccount")
+      if (memberAccount) setPanelHref(`/member/${memberAccount}`)
+    }
 
     // Fetch member count
     fetch('/api/stats')
@@ -54,6 +67,17 @@ export default function PolicyPage() {
              <span className="text-xl font-bold hidden md:inline-block">Friends Development Society</span>
              <span className="text-xl font-bold md:hidden">FDS</span>
           </div>
+          {panelHref ? (
+            <Button asChild variant="outline" className="rounded-full">
+              <Link href={panelHref}>
+                <ArrowLeft className="mr-2 h-4 w-4" /> প্যানেলে ফিরুন
+              </Link>
+            </Button>
+          ) : (
+            <Button variant="outline" className="rounded-full" onClick={() => router.back()}>
+              <ArrowLeft className="mr-2 h-4 w-4" /> ফিরে যান
+            </Button>
+          )}
         </div>
       </header>
 
