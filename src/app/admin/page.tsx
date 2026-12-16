@@ -585,25 +585,38 @@ export default function AdminDashboard() {
     return months
   }
 
+  // Current month/year in Asia/Dhaka, matching contribution month ("MM") / year fields
+  const getCurrentMonthYear = () => {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Dhaka',
+      year: 'numeric',
+      month: '2-digit',
+    }).formatToParts(new Date())
+    const month = parts.find(p => p.type === 'month')?.value || String(new Date().getMonth() + 1).padStart(2, '0')
+    const year = parseInt(parts.find(p => p.type === 'year')?.value || String(new Date().getFullYear()))
+    return { month, year }
+  }
+
+  // Stat cards: জমা (চলতি মাস) = only this month's deposits;
+  // বকেয়া সদস্য = members with no contribution this month.
+  // (Previously this reused the payment-matrix filter, which defaults to
+  // all 12 months, so it showed the whole year's total.)
   const getPaymentStats = () => {
-    const filteredMonths = getFilteredMonths()
+    const { month: currentMonth, year: currentYear } = getCurrentMonthYear()
     let paidMembers = 0
     let unpaidMembers = 0
     let totalAmount = 0
 
     members.forEach(member => {
-      let hasPaidForSelectedPeriod = false
-      filteredMonths.forEach(monthInfo => {
-        const payment = member.contributions.find(
-          c => c.month === monthInfo.month && c.year === monthInfo.year
-        )
-        if (payment) {
-          hasPaidForSelectedPeriod = true
-          totalAmount += payment.amount
-        }
-      })
-      if (hasPaidForSelectedPeriod) paidMembers++
-      else unpaidMembers++
+      const payment = member.contributions.find(
+        c => c.month === currentMonth && c.year === currentYear
+      )
+      if (payment) {
+        paidMembers++
+        totalAmount += payment.amount
+      } else {
+        unpaidMembers++
+      }
     })
 
     return { paidMembers, unpaidMembers, totalAmount }
@@ -661,9 +674,7 @@ export default function AdminDashboard() {
   }
 
   const getCurrentMonthPaymentData = () => {
-    const today = new Date()
-    const currentMonth = String(today.getMonth() + 1).padStart(2, '0')
-    const currentYear = today.getFullYear()
+    const { month: currentMonth, year: currentYear } = getCurrentMonthYear()
 
     let paid = 0
     let unpaid = 0
