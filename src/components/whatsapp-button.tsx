@@ -9,7 +9,7 @@ export function WhatsAppButton() {
       href="https://wa.me/8801893669791"
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-gradient-to-tr from-green-600 to-teal-500 hover:from-green-500 hover:to-teal-400 text-white p-3 rounded-full shadow-lg transition-all group shadow-green-900/20"
+      className="fixed bottom-24 right-4 md:bottom-6 md:right-6 z-50 flex items-center gap-2 bg-gradient-to-tr from-emerald-600 to-teal-500 hover:brightness-110 text-white p-3.5 rounded-full shadow-xl shadow-emerald-900/30 ring-1 ring-white/40 ring-inset transition-all duration-300 hover:-translate-y-0.5 group"
       initial={{ scale: 0 }}
       animate={{ scale: 1 }}
       whileHover={{ scale: 1.1 }}

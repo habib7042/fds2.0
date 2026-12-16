@@ -191,13 +191,13 @@ export default function CommunityPage() {
   const latestActivePoll = polls.filter(p => p.isActive).sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())[0]
 
   return (
-    <div className="min-h-screen bg-muted/20">
-        <div className="sticky top-0 bg-background/95 backdrop-blur z-20 border-b">
+    <div className="min-h-screen">
+        <div className="sticky top-0 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl z-20 border-b border-white/50 dark:border-white/10 shadow-md shadow-emerald-900/5">
            <div className="max-w-2xl mx-auto p-4 flex items-center gap-4">
               <Button variant="ghost" size="icon" onClick={() => router.push(`/member/${accountNumber}`)}>
                  <ArrowLeft className="h-5 w-5" />
               </Button>
-              <h1 className="font-bold text-lg">কমিউনিটি</h1>
+              <h1 className="font-extrabold text-lg text-gradient">কমিউনিটি</h1>
            </div>
            <div className="max-w-2xl mx-auto px-4 flex gap-4 pb-2">
                 <Button
@@ -224,7 +224,7 @@ export default function CommunityPage() {
                 <>
                 {/* Active Poll Teaser */}
                 {latestActivePoll && (
-                    <div className="bg-primary/5 rounded-xl p-4 border border-primary/20">
+                    <div className="bg-gradient-to-br from-emerald-500/[0.08] to-amber-400/[0.08] rounded-3xl p-4 border border-emerald-500/20 shadow-md backdrop-blur">
                         <div className="flex justify-between items-center mb-2">
                             <span className="text-xs font-bold text-primary px-2 py-0.5 bg-primary/10 rounded-full">HOT TOPIC</span>
                             <Button variant="link" size="sm" className="h-auto p-0 text-primary" onClick={() => setActiveTab("polls")}>
@@ -257,7 +257,7 @@ export default function CommunityPage() {
                         />
                         {selectedImage && (
                             <div className="relative w-fit">
-                            <img src={URL.createObjectURL(selectedImage)} alt="Preview" className="max-h-60 rounded-lg object-cover" />
+                            <img src={URL.createObjectURL(selectedImage)} alt="Preview" className="max-h-60 rounded-2xl object-cover shadow-md" />
                             <button
                                 onClick={() => setSelectedImage(null)}
                                 className="absolute top-2 right-2 bg-black/50 text-white rounded-full p-1 hover:bg-black/70 transition"

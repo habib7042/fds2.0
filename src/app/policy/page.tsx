@@ -43,12 +43,12 @@ export default function PolicyPage() {
   if (!mounted) return null
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen text-foreground">
       {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 w-full border-b border-white/50 dark:border-white/10 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl shadow-md shadow-emerald-900/5">
         <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
           <div className="flex items-center gap-3">
-             <div className="bg-primary p-2 rounded-full">
+             <div className="gloss-primary p-2.5 rounded-2xl shadow-lg shadow-emerald-600/30 ring-1 ring-white/30 ring-inset">
                 <Handshake className="w-6 h-6 text-primary-foreground" />
              </div>
              <span className="text-xl font-bold hidden md:inline-block">Friends Development Society</span>
@@ -66,7 +66,7 @@ export default function PolicyPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight lg:text-7xl mb-6">
+              <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight lg:text-7xl mb-6 text-gradient pb-2">
                 বন্ধুত্ব, সহযোগিতা <br className="hidden sm:inline" /> ও সমৃদ্ধির প্রতীক
               </h1>
               <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
@@ -113,7 +113,7 @@ export default function PolicyPage() {
         {/* Rules and Regulations */}
         <section className="space-y-6">
           <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight">নীতি ও বিধিমালা</h2>
+            <h2 className="text-3xl font-extrabold tracking-tight text-gradient inline-block pb-1">নীতি ও বিধিমালা</h2>
             <p className="text-muted-foreground mt-2">সংগঠনের সুষ্ঠু পরিচালনার জন্য কিছু নিয়মাবলী</p>
           </div>
 

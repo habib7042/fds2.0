@@ -953,9 +953,9 @@ export default function AdminDashboard() {
   if (loading) return <div className="flex h-screen items-center justify-center">Loading...</div>
 
   return (
-    <div className="min-h-screen bg-background pb-20 md:pb-8">
+    <div className="min-h-screen pb-20 md:pb-8">
       {/* Mobile Header */}
-      <div className="md:hidden flex items-center justify-between p-4 border-b bg-background sticky top-0 z-20">
+      <div className="md:hidden flex items-center justify-between p-4 border-b border-white/50 dark:border-white/10 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl sticky top-0 z-20 shadow-md shadow-emerald-900/5">
         <div className="font-bold text-lg">অ্যাডমিন প্যানেল</div>
         <Sheet>
           <SheetTrigger asChild>
@@ -985,16 +985,16 @@ export default function AdminDashboard() {
 
       <div className="max-w-7xl mx-auto p-4 md:p-8 space-y-8">
         {/* Desktop Header */}
-        <div className="hidden md:flex justify-between items-center bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+        <div className="hidden md:flex justify-between items-center glass p-6 rounded-[1.75rem]">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-gray-800">অ্যাডমিন ড্যাশবোর্ড</h1>
+            <h1 className="text-3xl font-extrabold tracking-tight text-gradient">অ্যাডমিন ড্যাশবোর্ড</h1>
             <p className="text-gray-500">সংগঠনের সকল কার্যক্রম নিয়ন্ত্রণ করুন</p>
           </div>
           <div className="flex gap-4">
-            <Button onClick={() => setShowAddMember(true)} className="bg-blue-600 hover:bg-blue-700 text-white">
+            <Button onClick={() => setShowAddMember(true)} className="shadow-lg shadow-emerald-600/25">
               <UserPlus className="mr-2 h-4 w-4" /> সদস্য যোগ
             </Button>
-            <Button onClick={() => setShowAddContribution(true)} className="bg-green-600 hover:bg-green-700 text-white">
+            <Button onClick={() => setShowAddContribution(true)} className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-600 text-white shadow-lg shadow-amber-600/30 ring-1 ring-white/30 ring-inset hover:brightness-110">
               <CreditCard className="mr-2 h-4 w-4" /> চাঁদা যোগ
             </Button>
             <Button onClick={() => setShowCreatePoll(true)} variant="outline" className="border-purple-200 text-purple-700 hover:bg-purple-50">
@@ -1015,71 +1015,71 @@ export default function AdminDashboard() {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card className="border-l-4 border-l-blue-500 bg-gradient-to-br from-white to-blue-50/50">
+          <Card className="overflow-hidden border-none hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 text-white ring-1 ring-white/30 ring-inset shadow-xl shadow-blue-600/25">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-blue-700">মোট সদস্য</CardTitle>
+              <CardTitle className="text-sm font-medium text-blue-50/90">মোট সদস্য</CardTitle>
               <Users className="h-4 w-4 text-blue-500" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-blue-900">{toBengaliNumber(members.length)}</div>
+              <div className="text-3xl font-extrabold text-white">{toBengaliNumber(members.length)}</div>
             </CardContent>
           </Card>
-          <Card className="border-l-4 border-l-green-500 bg-gradient-to-br from-white to-green-50/50">
+          <Card className="overflow-hidden border-none hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 bg-gradient-to-br from-emerald-400 via-emerald-600 to-teal-700 text-white ring-1 ring-white/30 ring-inset shadow-xl shadow-emerald-600/25">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-green-700">মোট তহবিল</CardTitle>
+              <CardTitle className="text-sm font-medium text-emerald-50/90">মোট তহবিল</CardTitle>
               <Wallet className="h-4 w-4 text-green-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-green-700">৳{toBengaliNumber(getTotalFund().toFixed(2))}</div>
+              <div className="text-3xl font-extrabold text-white">৳{toBengaliNumber(getTotalFund().toFixed(2))}</div>
             </CardContent>
           </Card>
-          <Card className="border-l-4 border-l-purple-500 bg-gradient-to-br from-white to-purple-50/50">
+          <Card className="overflow-hidden border-none hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 bg-gradient-to-br from-violet-500 via-purple-600 to-fuchsia-700 text-white ring-1 ring-white/30 ring-inset shadow-xl shadow-purple-600/25">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-purple-700">জমা (চলতি মাস)</CardTitle>
+              <CardTitle className="text-sm font-medium text-purple-50/90">জমা (চলতি মাস)</CardTitle>
               <TrendingUp className="h-4 w-4 text-purple-500" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-purple-900">৳{toBengaliNumber(getPaymentStats().totalAmount)}</div>
+              <div className="text-3xl font-extrabold text-white">৳{toBengaliNumber(getPaymentStats().totalAmount)}</div>
             </CardContent>
           </Card>
-           <Card className="border-l-4 border-l-red-500 bg-gradient-to-br from-white to-red-50/50">
+           <Card className="overflow-hidden border-none hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300 bg-gradient-to-br from-rose-400 via-rose-500 to-red-600 text-white ring-1 ring-white/30 ring-inset shadow-xl shadow-rose-600/25">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium text-red-700">বকেয়া সদস্য</CardTitle>
+              <CardTitle className="text-sm font-medium text-rose-50/90">বকেয়া সদস্য</CardTitle>
               <AlertCircle className="h-4 w-4 text-red-500" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-red-600">{toBengaliNumber(getPaymentStats().unpaidMembers)}</div>
+              <div className="text-3xl font-extrabold text-white">{toBengaliNumber(getPaymentStats().unpaidMembers)}</div>
             </CardContent>
           </Card>
         </div>
 
         <Tabs defaultValue="members" className="space-y-4">
           <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-8 h-auto bg-transparent">
-            <TabsTrigger value="members" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-white data-[state=active]:shadow-md border border-white/20 transition-all">
+            <TabsTrigger value="members" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-gradient-to-br data-[state=active]:from-emerald-500 data-[state=active]:to-teal-700 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-emerald-600/30 border border-white/20 transition-all">
               <div className="p-2 bg-blue-100 rounded-full"><Users className="h-5 w-5 text-blue-600" /></div>
               <span className="text-xs font-medium">সদস্য</span>
             </TabsTrigger>
-            <TabsTrigger value="payments" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-white data-[state=active]:shadow-md border border-white/20 transition-all">
+            <TabsTrigger value="payments" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-gradient-to-br data-[state=active]:from-emerald-500 data-[state=active]:to-teal-700 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-emerald-600/30 border border-white/20 transition-all">
               <div className="p-2 bg-green-100 rounded-full"><CreditCard className="h-5 w-5 text-green-600" /></div>
               <span className="text-xs font-medium">হিসাব</span>
             </TabsTrigger>
-            <TabsTrigger value="overview" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-white data-[state=active]:shadow-md border border-white/20 transition-all">
+            <TabsTrigger value="overview" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-gradient-to-br data-[state=active]:from-emerald-500 data-[state=active]:to-teal-700 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-emerald-600/30 border border-white/20 transition-all">
               <div className="p-2 bg-purple-100 rounded-full"><BarChart2 className="h-5 w-5 text-purple-600" /></div>
               <span className="text-xs font-medium">সারসংক্ষেপ</span>
             </TabsTrigger>
-            <TabsTrigger value="polls" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-white data-[state=active]:shadow-md border border-white/20 transition-all">
+            <TabsTrigger value="polls" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-gradient-to-br data-[state=active]:from-emerald-500 data-[state=active]:to-teal-700 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-emerald-600/30 border border-white/20 transition-all">
               <div className="p-2 bg-pink-100 rounded-full"><FileText className="h-5 w-5 text-pink-600" /></div>
               <span className="text-xs font-medium">পোলস</span>
             </TabsTrigger>
-            <TabsTrigger value="financials" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-white data-[state=active]:shadow-md border border-white/20 transition-all">
+            <TabsTrigger value="financials" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-gradient-to-br data-[state=active]:from-emerald-500 data-[state=active]:to-teal-700 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-emerald-600/30 border border-white/20 transition-all">
               <div className="p-2 bg-indigo-100 rounded-full"><TrendingUp className="h-5 w-5 text-indigo-600" /></div>
               <span className="text-xs font-medium">অর্থ</span>
             </TabsTrigger>
-            <TabsTrigger value="loans" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-white data-[state=active]:shadow-md border border-white/20 transition-all">
+            <TabsTrigger value="loans" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-gradient-to-br data-[state=active]:from-emerald-500 data-[state=active]:to-teal-700 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-emerald-600/30 border border-white/20 transition-all">
               <div className="p-2 bg-amber-100 rounded-full"><Wallet className="h-5 w-5 text-amber-600" /></div>
               <span className="text-xs font-medium">লোন</span>
             </TabsTrigger>
-            <TabsTrigger value="investments" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-white data-[state=active]:shadow-md border border-white/20 transition-all">
+            <TabsTrigger value="investments" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-gradient-to-br data-[state=active]:from-emerald-500 data-[state=active]:to-teal-700 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-emerald-600/30 border border-white/20 transition-all">
               <div className="p-2 bg-teal-100 rounded-full"><Briefcase className="h-5 w-5 text-teal-600" /></div>
               <span className="text-xs font-medium">বিনিয়োগ</span>
             </TabsTrigger>
@@ -1106,7 +1106,7 @@ export default function AdminDashboard() {
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.2 }}
                   >
-                    <Card className="hover:shadow-md transition-shadow">
+                    <Card className="hover:shadow-2xl hover:shadow-emerald-900/10 hover:-translate-y-0.5 transition-all duration-300 hover:border-emerald-300/70">
                       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                         <div className="flex items-center gap-3">
                            <Avatar className="h-10 w-10">
@@ -1475,7 +1475,7 @@ export default function AdminDashboard() {
                           <TableCell className="text-right space-x-2">
                             {loan.status === 'PENDING' && (
                               <>
-                                <Button size="sm" variant="default" className="bg-green-600 hover:bg-green-700 text-white" onClick={() => handleUpdateLoanStatus(loan.id, 'APPROVED')}>অনুমোদন</Button>
+                                <Button size="sm" variant="default" className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-600 text-white shadow-lg shadow-amber-600/30 ring-1 ring-white/30 ring-inset hover:brightness-110" onClick={() => handleUpdateLoanStatus(loan.id, 'APPROVED')}>অনুমোদন</Button>
                                 <Button size="sm" variant="destructive" onClick={() => handleUpdateLoanStatus(loan.id, 'REJECTED')}>বাতিল</Button>
                               </>
                             )}

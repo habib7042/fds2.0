@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AutoLogout } from "@/components/auto-logout";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { AppShell } from "@/components/app-shell";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,6 +24,13 @@ export const metadata: Metadata = {
   keywords: ["FDS", "Society", "Finance", "Cooperation", "Friends"],
   authors: [{ name: "FDS Team" }],
   manifest: "/manifest.json",
+  applicationName: "FDS",
+  appleWebApp: {
+    capable: true,
+    title: "FDS",
+    statusBarStyle: "black-translucent",
+  },
+  formatDetection: { telephone: false },
   icons: {
     icon: "/logo.png",
     apple: "/logo.png",
@@ -30,10 +38,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#16a34a",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#047857" },
+    { media: "(prefers-color-scheme: dark)", color: "#052e22" },
+  ],
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -55,6 +66,7 @@ export default function RootLayout({
         >
           <AutoLogout />
           {children}
+          <AppShell />
           <WhatsAppButton />
           <Toaster />
         </ThemeProvider>

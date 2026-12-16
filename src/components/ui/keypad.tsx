@@ -17,7 +17,7 @@ export function Keypad({ onInput, onDelete, className }: KeypadProps) {
           key={num}
           type="button"
           variant="outline"
-          className="h-12 text-xl font-medium active:bg-primary/10"
+          className="h-14 rounded-2xl text-xl font-bold bg-white/80 shadow-md shadow-slate-900/5 ring-1 ring-white/60 ring-inset backdrop-blur hover:shadow-lg hover:-translate-y-px active:translate-y-0 active:bg-emerald-500/15 dark:bg-white/[0.06]"
           onClick={() => onInput(num.toString())}
         >
           {num}
@@ -27,7 +27,7 @@ export function Keypad({ onInput, onDelete, className }: KeypadProps) {
       <Button
         type="button"
         variant="outline"
-        className="h-12 text-xl font-medium active:bg-primary/10"
+        className="h-14 rounded-2xl text-xl font-bold bg-white/80 shadow-md shadow-slate-900/5 ring-1 ring-white/60 ring-inset backdrop-blur hover:shadow-lg hover:-translate-y-px active:translate-y-0 active:bg-emerald-500/15 dark:bg-white/[0.06]"
         onClick={() => onInput("0")}
       >
         0
@@ -35,7 +35,7 @@ export function Keypad({ onInput, onDelete, className }: KeypadProps) {
       <Button
         type="button"
         variant="ghost"
-        className="h-12 text-destructive hover:text-destructive hover:bg-destructive/10"
+        className="h-14 rounded-2xl text-destructive hover:text-destructive hover:bg-destructive/10"
         onClick={onDelete}
       >
         <Delete className="w-6 h-6" />

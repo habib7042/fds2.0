@@ -102,8 +102,8 @@ export function MemberCard({ member }: MemberCardProps) {
           boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.37)"
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 z-0"></div>
-        <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/10 via-transparent to-blue-500/10 mix-blend-overlay z-0"></div>
+        <div className="absolute inset-0 gloss-hero z-0"></div>
+        <div className="absolute inset-0 bg-gradient-to-tr from-amber-400/20 via-transparent to-white/10 mix-blend-overlay z-0"></div>
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
            <svg width="100%" height="100%">
@@ -115,8 +115,8 @@ export function MemberCard({ member }: MemberCardProps) {
         </div>
 
         {/* Glow Effects */}
-        <div className="absolute -top-24 -right-24 w-48 h-48 bg-blue-500/20 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-purple-500/20 rounded-full blur-3xl"></div>
+        <div className="absolute -top-24 -right-24 w-48 h-48 bg-amber-300/25 rounded-full blur-3xl"></div>
+        <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-emerald-300/25 rounded-full blur-3xl"></div>
 
         <div className="relative z-10 flex flex-col justify-between h-full">
           <div className="flex justify-between items-start">

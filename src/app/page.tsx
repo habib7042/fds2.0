@@ -135,16 +135,16 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen w-full flex flex-col md:flex-row bg-background">
       {/* Left Side - Hero/Branding */}
-      <div className="hidden md:flex md:w-1/2 bg-gradient-to-br from-indigo-900 via-purple-900 to-rose-900 text-white flex-col justify-between p-12 relative overflow-hidden">
+      <div className="hidden md:flex md:w-1/2 gloss-hero text-white flex-col justify-between p-12 relative overflow-hidden">
         <div className="z-10">
            <div className="flex items-center gap-3 mb-8">
-             <img src="/logo.png" alt="FDS Logo" className="w-16 h-16 object-contain bg-white/20 rounded-full p-2" />
-             <span className="text-3xl font-bold tracking-tight">FDS</span>
+             <img src="/logo.png" alt="FDS Logo" className="w-16 h-16 object-contain bg-white/15 rounded-2xl p-2 ring-1 ring-white/40 shadow-lg shadow-black/20 backdrop-blur" />
+             <span className="text-3xl font-extrabold tracking-tight drop-shadow-sm">FDS</span>
            </div>
-           <h1 className="text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-6 text-transparent bg-clip-text bg-gradient-to-r from-blue-200 via-green-200 to-purple-200">
+           <h1 className="text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-6 text-transparent bg-clip-text bg-gradient-to-r from-emerald-100 via-white to-amber-200 drop-shadow-sm">
              বন্ধুত্ব ও সহযোগিতার <br /> এক অনন্য বন্ধন
            </h1>
-           <p className="text-lg text-blue-100/90 max-w-md">
+           <p className="text-lg leading-relaxed text-emerald-50/90 max-w-md">
              Friends Development Society (FDS) - একটি শক্তিশালী আর্থিক ভিত্তি গড়ার লক্ষ্যে আমাদের সম্মিলিত প্রচেষ্টা।
            </p>
         </div>
@@ -152,31 +152,31 @@ export default function LoginPage() {
         <div className="z-10 mt-12 space-y-8">
            <div className="flex items-center gap-4 text-sm font-medium text-white/80">
               <div className="flex items-center gap-2">
-                 <ShieldCheck className="w-5 h-5 text-green-400" /> নিরাপদ
+                 <ShieldCheck className="w-5 h-5 text-emerald-300" /> নিরাপদ
               </div>
               <div className="flex items-center gap-2">
-                 <Lock className="w-5 h-5 text-blue-400" /> সুরক্ষিত
+                 <Lock className="w-5 h-5 text-amber-300" /> সুরক্ষিত
               </div>
               <div className="flex items-center gap-2">
-                 <Handshake className="w-5 h-5 text-purple-400" /> বিশ্বস্ত
+                 <Handshake className="w-5 h-5 text-teal-200" /> বিশ্বস্ত
               </div>
            </div>
 
-           <div className="bg-white/10 rounded-xl p-4 backdrop-blur-md">
+           <div className="bg-white/10 rounded-2xl p-4 backdrop-blur-xl ring-1 ring-white/25 shadow-lg shadow-black/10">
               <InstallPWA />
            </div>
         </div>
 
         {/* Decorative Circles */}
-        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-blue-500/20 blur-3xl mix-blend-overlay"></div>
-        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-red-500/20 blur-3xl mix-blend-overlay"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full bg-gradient-to-tr from-transparent via-transparent to-green-500/10 opacity-50"></div>
+        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-amber-400/25 blur-3xl"></div>
+        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-emerald-300/25 blur-3xl"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/10 pointer-events-none"></div>
       </div>
 
       {/* Right Side - Login Form */}
       <div className="flex-1 flex flex-col justify-center items-center p-6 md:p-12 relative">
          <div className="absolute top-6 right-6 md:hidden">
-             <img src="/logo.png" alt="FDS Logo" className="w-12 h-12 object-contain" />
+             <img src="/logo.png" alt="FDS Logo" className="w-12 h-12 object-contain rounded-xl bg-white/70 p-1 shadow-md ring-1 ring-emerald-900/10 backdrop-blur" />
          </div>
 
          <motion.div
@@ -190,7 +190,7 @@ export default function LoginPage() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.2 }}
-                  className="text-3xl font-bold tracking-tight"
+                  className="text-3xl md:text-4xl font-extrabold tracking-tight text-gradient"
                >
                   স্বাগতম
                </motion.h2>
@@ -204,12 +204,12 @@ export default function LoginPage() {
                </motion.p>
             </div>
 
-            <Card className="border-0 shadow-xl ring-1 ring-gray-900/5 dark:ring-white/10 overflow-hidden">
+            <Card className="overflow-hidden rounded-[1.75rem] shadow-2xl shadow-emerald-900/15 ring-1 ring-white/60 dark:ring-white/10">
                <CardContent className="pt-6">
                   <Tabs defaultValue="member" className="w-full">
-                     <TabsList className="grid w-full grid-cols-2 mb-6 h-11 p-1 bg-muted/50 rounded-lg">
-                        <TabsTrigger value="member" className="rounded-md data-[state=active]:bg-background data-[state=active]:shadow-sm">সদস্য</TabsTrigger>
-                        <TabsTrigger value="admin" className="rounded-md data-[state=active]:bg-background data-[state=active]:shadow-sm">অ্যাডমিন</TabsTrigger>
+                     <TabsList className="grid w-full grid-cols-2 mb-6 h-12">
+                        <TabsTrigger value="member" className="text-base">সদস্য</TabsTrigger>
+                        <TabsTrigger value="admin" className="text-base">অ্যাডমিন</TabsTrigger>
                      </TabsList>
 
                      <TabsContent value="admin">
@@ -223,7 +223,7 @@ export default function LoginPage() {
                                  onChange={(e) => setAdminUsername(e.target.value)}
                                  required
                                  placeholder="admin"
-                                 className="h-10"
+                                 className="h-12 text-base"
                               />
                            </div>
                            <div className="space-y-2">
@@ -237,10 +237,10 @@ export default function LoginPage() {
                                  onChange={(e) => setAdminPassword(e.target.value)}
                                  required
                                  placeholder="••••••••"
-                                 className="h-10"
+                                 className="h-12 text-base"
                               />
                            </div>
-                           <Button type="submit" className="w-full h-10 text-base" disabled={loading}>
+                           <Button type="submit" className="w-full h-12 text-base" disabled={loading}>
                               {loading ? "লগইন হচ্ছে..." : "লগইন"}
                            </Button>
                         </form>
@@ -252,7 +252,7 @@ export default function LoginPage() {
                               <Label htmlFor="mobileNumber">মোবাইল নম্বর</Label>
                               {isNumberSaved ? (
                                 <div className="flex items-center gap-2">
-                                  <div className="flex-1 h-10 px-3 py-2 border rounded-md bg-muted text-muted-foreground flex items-center font-medium">
+                                  <div className="flex-1 h-12 px-3.5 py-2 border rounded-xl bg-emerald-50/80 dark:bg-white/[0.06] text-foreground flex items-center font-semibold tracking-wide">
                                     {mobileNumber}
                                   </div>
                                   <Button
@@ -274,7 +274,7 @@ export default function LoginPage() {
                                    onChange={(e) => setMobileNumber(e.target.value)}
                                    placeholder="017xxxxxxxx"
                                    required
-                                   className="h-10"
+                                   className="h-12 text-base"
                                 />
                               )}
                            </div>
@@ -287,7 +287,7 @@ export default function LoginPage() {
                                  value={pin}
                                  readOnly
                                  placeholder="****"
-                                 className="text-center text-xl tracking-widest h-12"
+                                 className="text-center text-2xl font-bold tracking-[0.5em] h-14 rounded-2xl bg-emerald-50/60 dark:bg-white/[0.06]"
                                  onClick={(e) => e.currentTarget.blur()}
                               />
                            </div>
@@ -299,7 +299,7 @@ export default function LoginPage() {
                               className="my-4"
                            />
 
-                           <Button type="submit" className="w-full h-12 text-base font-semibold" disabled={loading}>
+                           <Button type="submit" className="w-full h-13 py-3.5 text-base font-bold" disabled={loading}>
                               {loading ? "যাচাই করা হচ্ছে..." : "লগইন"}
                            </Button>
                         </form>

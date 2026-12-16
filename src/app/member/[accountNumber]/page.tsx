@@ -772,18 +772,18 @@ export default function MemberDashboard() {
     }
   }
 
-  if (loading) return <div className="flex h-screen items-center justify-center">Loading...</div>
+  if (loading) return <div className="flex h-screen items-center justify-center text-muted-foreground font-medium animate-pulse">Loading...</div>
   if (!member) return null
 
   return (
-    <div className="min-h-screen bg-gray-50/50 pb-20 md:pb-8">
+    <div className="min-h-screen pb-20 md:pb-8">
       {/* Modern Profile Header */}
-      <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-rose-500 sticky top-0 z-20 shadow-lg text-white">
+      <div className="gloss-hero sticky top-0 z-20 shadow-xl shadow-emerald-900/25 text-white">
          <div className="max-w-md mx-auto px-4 h-16 flex items-center justify-between">
             <div className="flex items-center gap-3">
-               <Avatar className="h-9 w-9 border-2 border-white/30">
+               <Avatar className="h-10 w-10 border-2 border-amber-200/80 shadow-lg shadow-black/20">
                   <AvatarImage src={member.profileImage} alt={member.name} />
-                  <AvatarFallback className="bg-white/20 text-white font-bold">{member.name.charAt(0)}</AvatarFallback>
+                  <AvatarFallback className="bg-white/20 backdrop-blur text-white font-bold">{member.name.charAt(0)}</AvatarFallback>
                </Avatar>
                <div>
                   <h1 className="text-sm font-bold leading-none">{member.name}</h1>
@@ -821,7 +821,7 @@ export default function MemberDashboard() {
 
         {/* Due Warning Alert */}
         {getDueDetails().dueMonths > 2 && (
-          <Alert variant="destructive" className="bg-red-50 border-red-200 text-red-800">
+          <Alert variant="destructive" className="bg-rose-50/90 dark:bg-rose-950/40 border-rose-200/80 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 shadow-md backdrop-blur">
             <AlertCircle className="h-4 w-4" color="currentColor" />
             <AlertDescription className="ml-2 font-medium">
               দয়া করে আপনার বকেয়া (৳{getDueDetails().dueAmount}) পরিশোধ করুন অথবা আপনার একাউন্ট স্থগিত করা হবে।
@@ -840,9 +840,9 @@ export default function MemberDashboard() {
 
         {/* Quick Actions / Stats */}
         <div className="grid grid-cols-2 gap-3">
-           <Card className="bg-white border-0 shadow-sm">
+           <Card className="border-0 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
               <CardContent className="p-4 flex flex-col items-center justify-center text-center gap-2">
-                 <div className="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-600">
+                 <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-100 to-teal-100 dark:from-emerald-500/20 dark:to-teal-500/20 ring-1 ring-emerald-200/70 dark:ring-emerald-400/20 shadow-sm flex items-center justify-center text-emerald-700 dark:text-emerald-300">
                     <DollarSign className="h-5 w-5" />
                  </div>
                  <div>
@@ -851,9 +851,9 @@ export default function MemberDashboard() {
                  </div>
               </CardContent>
            </Card>
-           <Card className="bg-white border-0 shadow-sm">
+           <Card className="border-0 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
               <CardContent className="p-4 flex flex-col items-center justify-center text-center gap-2">
-                 <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                 <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-100 to-blue-100 dark:from-sky-500/20 dark:to-blue-500/20 ring-1 ring-sky-200/70 dark:ring-sky-400/20 shadow-sm flex items-center justify-center text-blue-700 dark:text-blue-300">
                     <Calendar className="h-5 w-5" />
                  </div>
                  <div>
@@ -866,10 +866,10 @@ export default function MemberDashboard() {
 
         {/* Due Card */}
         {getDueDetails().dueAmount > 0 && (
-          <Card className="bg-white border-0 shadow-sm col-span-2 border-l-4 border-l-red-500">
+          <Card className="border-0 shadow-lg shadow-rose-600/10 col-span-2 border-l-4 border-l-rose-500">
             <CardContent className="p-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center text-red-600">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-100 to-red-100 dark:from-rose-500/20 dark:to-red-500/20 ring-1 ring-rose-200/70 shadow-sm flex items-center justify-center text-rose-700 dark:text-rose-300">
                       <AlertCircle className="h-5 w-5" />
                   </div>
                   <div>
@@ -887,19 +887,19 @@ export default function MemberDashboard() {
         {/* Main Content Tabs */}
         <Tabs defaultValue="history" className="w-full">
           <TabsList className="grid w-full grid-cols-3 gap-3 p-0 bg-transparent mb-8 h-auto">
-            <TabsTrigger value="history" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-white data-[state=active]:shadow-md border border-white/20 data-[state=active]:border-indigo-100 transition-all">
+            <TabsTrigger value="history" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-gradient-to-br data-[state=active]:from-emerald-500 data-[state=active]:to-teal-700 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-emerald-600/30 border border-white/20 data-[state=active]:border-indigo-100 transition-all">
               <div className="p-2 bg-indigo-100 dark:bg-indigo-900/50 rounded-full">
                 <FileText className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
               </div>
               <span className="text-xs font-medium">লেনদেন</span>
             </TabsTrigger>
-            <TabsTrigger value="profile" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-white data-[state=active]:shadow-md border border-white/20 data-[state=active]:border-purple-100 transition-all">
+            <TabsTrigger value="profile" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-gradient-to-br data-[state=active]:from-emerald-500 data-[state=active]:to-teal-700 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-emerald-600/30 border border-white/20 data-[state=active]:border-purple-100 transition-all">
               <div className="p-2 bg-purple-100 dark:bg-purple-900/50 rounded-full">
                 <User className="h-5 w-5 text-purple-600 dark:text-purple-400" />
               </div>
               <span className="text-xs font-medium">প্রোফাইল</span>
             </TabsTrigger>
-            <TabsTrigger value="loans" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-white data-[state=active]:shadow-md border border-white/20 data-[state=active]:border-amber-100 transition-all">
+            <TabsTrigger value="loans" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-gradient-to-br data-[state=active]:from-emerald-500 data-[state=active]:to-teal-700 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-emerald-600/30 border border-white/20 data-[state=active]:border-amber-100 transition-all">
               <div className="p-2 bg-amber-100 dark:bg-amber-900/50 rounded-full">
                 <Wallet className="h-5 w-5 text-amber-600 dark:text-amber-400" />
               </div>
