@@ -530,8 +530,10 @@ export default function AdminDashboard() {
       }
 
       try {
+          const token = localStorage.getItem("adminToken")
           const res = await fetch("/api/admin/adjustments", {
               method: "POST",
+              headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
               body: JSON.stringify(adjustment)
           })
           if (res.ok) {
@@ -1468,7 +1470,7 @@ export default function AdminDashboard() {
                       </div>
                       <div className="space-y-2">
                           <Label htmlFor="adj-amount">পরিমাণ (টাকা)</Label>
-                          <Input id="adj-amount" type="number" value={adjustment.amount} onChange={e => setAdjustment({...adjustment, amount: e.target.value})} placeholder="0.00" />
+                          <Input id="adj-amount" type="number" step="0.01" min="0" value={adjustment.amount} onChange={e => setAdjustment({...adjustment, amount: e.target.value})} placeholder="0.00" />
                       </div>
                       <div className="space-y-2">
                           <Label htmlFor="adj-desc">বিবরণ</Label>
