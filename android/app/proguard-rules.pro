@@ -1,4 +1,5 @@
 # Keep Retrofit & Gson models and generic signatures
+-dontobfuscate
 -keepattributes Signature
 -keepattributes *Annotation*
 -keepattributes EnclosingMethod
