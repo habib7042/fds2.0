@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fds_emerald">#0D9488</color>
+    <color name="fds_teal_dark">#0F3D3E</color>
+    <color name="fds_bg_light">#ECFDF5</color>
+    <color name="fds_bg_dark">#0B1F24</color>
+</resources>
