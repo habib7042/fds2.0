@@ -15,7 +15,8 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { Menu, LogOut, UserPlus, CreditCard, Users, TrendingUp, AlertCircle, FileText, Search, Wallet, Eye, BarChart2, Briefcase } from "lucide-react"
+import { Menu, LogOut, UserPlus, CreditCard, Users, TrendingUp, AlertCircle, FileText, Search, Wallet, Eye, BarChart2, Briefcase, ScrollText } from "lucide-react"
+import InvestmentAgreement from "@/components/admin/investment-agreement"
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from "recharts"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { toast } from "sonner"
@@ -105,7 +106,7 @@ interface Investment {
   id: string
   amount: number
   project: string
-  status: "ACTIVE" | "RETURNED"
+  status: "ACTIVE" | "RETURNED" | "AGREEMENT"
   date: string
   description?: string
   createdAt: string
@@ -1151,7 +1152,7 @@ export default function AdminDashboard() {
         </div>
 
         <Tabs defaultValue="members" className="space-y-4">
-          <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-8 h-auto bg-transparent">
+          <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3 mb-8 h-auto bg-transparent">
             <TabsTrigger value="members" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-gradient-to-br data-[state=active]:from-emerald-500 data-[state=active]:to-teal-700 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-emerald-600/30 border border-white/20 transition-all">
               <div className="p-2 bg-blue-100 rounded-full"><Users className="h-5 w-5 text-blue-600" /></div>
               <span className="text-xs font-medium">সদস্য</span>
@@ -1179,6 +1180,10 @@ export default function AdminDashboard() {
             <TabsTrigger value="investments" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-gradient-to-br data-[state=active]:from-emerald-500 data-[state=active]:to-teal-700 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-emerald-600/30 border border-white/20 transition-all">
               <div className="p-2 bg-teal-100 rounded-full"><Briefcase className="h-5 w-5 text-teal-600" /></div>
               <span className="text-xs font-medium">বিনিয়োগ</span>
+            </TabsTrigger>
+            <TabsTrigger value="agreement" className="flex flex-col items-center justify-center gap-2 p-3 h-auto min-h-[5.5rem] bg-white/60 dark:bg-slate-800/60 backdrop-blur-md rounded-2xl data-[state=active]:bg-gradient-to-br data-[state=active]:from-emerald-500 data-[state=active]:to-teal-700 data-[state=active]:text-white data-[state=active]:shadow-xl data-[state=active]:shadow-emerald-600/30 border border-white/20 transition-all">
+              <div className="p-2 bg-amber-100 rounded-full"><ScrollText className="h-5 w-5 text-amber-600" /></div>
+              <span className="text-xs font-medium">চুক্তিপত্র</span>
             </TabsTrigger>
           </TabsList>
 
@@ -1668,13 +1673,13 @@ export default function AdminDashboard() {
                         <TableRow key={inv.id}>
                           <TableCell className="font-medium">
                             {inv.project}
-                            {inv.description && <div className="text-xs text-muted-foreground mt-1">{inv.description}</div>}
+                            {inv.description && <div className="text-xs text-muted-foreground mt-1">{inv.description.startsWith("AGREEMENT_V1:") ? "বিনিয়োগ চুক্তিপত্রের রেকর্ড — চুক্তিপত্র ট্যাবে দেখুন" : inv.description}</div>}
                           </TableCell>
                           <TableCell>৳{inv.amount}</TableCell>
                           <TableCell>{new Date(inv.date).toLocaleDateString('bn-BD')}</TableCell>
                           <TableCell>
                             <Badge variant={inv.status === 'ACTIVE' ? 'default' : 'secondary'} className={inv.status === 'ACTIVE' ? 'bg-teal-500' : ''}>
-                              {inv.status === 'ACTIVE' ? 'চলমান' : 'ফেরত'}
+                              {inv.status === 'ACTIVE' ? 'চলমান' : inv.status === 'AGREEMENT' ? 'চুক্তি সংরক্ষিত' : 'ফেরত'}
                             </Badge>
                           </TableCell>
                           <TableCell className="text-right">
@@ -1691,6 +1696,10 @@ export default function AdminDashboard() {
                 </Table>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          <TabsContent value="agreement" className="space-y-4">
+            <InvestmentAgreement investments={investments} onRefresh={fetchInvestments} />
           </TabsContent>
         </Tabs>
       </div>
