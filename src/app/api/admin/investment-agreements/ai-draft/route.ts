@@ -63,6 +63,7 @@ export async function POST(request: NextRequest) {
       monthlyProfit: Number(body.monthlyProfit) || 0,
       returnDeadline: clean(body.returnDeadline, 10),
       lossLiability: clean(body.lossLiability, 1000),
+      extraComment: clean(body.extraComment, 1000),
       existingClauses: clean(body.existingClauses, 6000),
     }
 
@@ -75,7 +76,7 @@ export async function POST(request: NextRequest) {
 - বিনিয়োগের পরিমাণ: ${fields.amount} টাকা (${fields.amountInWords || "কথায় লেখা নেই"})
 - হস্তান্তরের তারিখ: ${fields.handoverDate || "(ফাঁকা)"}, মাধ্যম: ${fields.handoverMethod || "(ফাঁকা)"}
 - মেয়াদ: ${fields.termStart || "(ফাঁকা)"} থেকে ${fields.termEnd || "(ফাঁকা)"} পর্যন্ত (১ বছর)
-- সর্বনিম্ন মাসিক লাভ: ${fields.monthlyProfit} টাকা, প্রতিটি মাসের লাভ সেই মাসের মধ্যেই জমা দিয়ে প্রমাণ দিতে হবে
+- মাসিক লাভ: নির্দিষ্ট ${fields.monthlyProfit} টাকা, প্রতিটি মাসের লাভ সেই মাসের মধ্যেই জমা দিয়ে প্রমাণ দিতে হবে
 - মূল টাকা ফেরতের শেষ তারিখ: ${fields.returnDeadline || "(ফাঁকা)"}
 - ক্ষতির দায় সম্পর্কে বলা হয়েছে: ${fields.lossLiability || "(এখনো ঠিক হয়নি — এই জায়গাটা ফাঁকা ডট লাইন রেখে দাও)"}
 ${fields.existingClauses ? `\nবর্তমান খসড়া শর্তাবলি (এটাকে পরিমার্জন করে আরও ভালো করে লেখো):\n${fields.existingClauses}\n` : ""}
@@ -86,6 +87,8 @@ ${fields.existingClauses ? `\nবর্তমান খসড়া শর্ত
 - যেসব তথ্য ফাঁকা, সেখানে নতুন তথ্য বানাবে না — ডট লাইন (................) রেখে দাও।
 - পুরো লেখাটা বাংলায় হবে। সমিতির নাম সবসময় বাংলায় “ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি” লিখবে — “FDS” বা ইংরেজিতে “Friends Development Society” কখনোই লিখবে না।
 - তারিখ ও সব সংখ্যা বাংলা সংখ্যায় লিখবে (যেমন: ২৫ ডিসেম্বর ২০২৬), ইংরেজি সংখ্যা ব্যবহার করবে না।
+- মাসিক লাভ নির্দিষ্ট অঙ্ক হিসেবে লিখবে। নিজে থেকে “সর্বনিম্ন” শব্দ বা “লাভ বেশি হলে বেশি হতে পারে” জাতীয় কথা যোগ করবে না।
+- অতিরিক্ত মন্তব্য/শর্ত আলাদাভাবে চুক্তিতে ছাপা হবে, তাই সেটা শর্তের ভেতরে আবার লিখবে না।
 - শিরোনাম, ভূমিকা বা ব্যাখ্যা লিখবে না; শুধু নম্বর দেওয়া শর্তগুলো দাও।`
 
     const model = process.env.GEMINI_MODEL || "gemini-2.5-flash"
@@ -133,7 +136,15 @@ ${fields.existingClauses ? `\nবর্তমান খসড়া শর্ত
       )
     }
 
-    const cleanedText = text
+    const habibTypedMinimum =
+      fields.extraComment.includes("সর্বনিম্ন") ||
+      fields.existingClauses.includes("সর্বনিম্ন")
+    const cleanedText = (habibTypedMinimum
+      ? text
+      : text
+          .replace(/সর্বনিম্ন\s*/g, "")
+          .replace(/,?\s*লাভ বেশি হলে বেশি হতে পারে/g, "")
+    )
       .replace(/Friends Development Society\s*\(FDS\)/gi, "ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি")
       .replace(/Friends Development Society/gi, "ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি")
       .replace(/FDS\s*-?\s*এর/g, "ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটির")

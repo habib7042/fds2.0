@@ -59,6 +59,7 @@ export async function POST(request: NextRequest) {
       monthlyProfit: Number(body.monthlyProfit),
       returnDeadline: clean(body.returnDeadline, 10),
       lossLiability: clean(body.lossLiability, 1000),
+      extraComment: clean(body.extraComment, 1000),
       witness1Name: clean(body.witness1Name, 120),
       witness1Mobile: clean(body.witness1Mobile, 30),
       witness2Name: clean(body.witness2Name, 120),

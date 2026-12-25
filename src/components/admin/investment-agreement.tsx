@@ -53,6 +53,7 @@ interface AgreementForm {
   monthlyProfit: string
   returnDeadline: string
   lossLiability: string
+  extraComment: string
   witness1Name: string
   witness1Mobile: string
   witness2Name: string
@@ -166,6 +167,7 @@ const defaultForm = (): AgreementForm => {
     monthlyProfit: "400",
     returnDeadline: termEnd,
     lossLiability: "",
+    extraComment: "",
     witness1Name: "",
     witness1Mobile: "",
     witness2Name: "",
@@ -190,7 +192,7 @@ function agreementClauses(form: AgreementForm): string[] {
   return [
     `ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি দ্বিতীয় পক্ষকে বিনিয়োগ হিসেবে <b>${formatBnAmount(amount)}/- (${amountInBanglaWords(amount)}) টাকা</b> দিল। হস্তান্তরের তারিখ: <b>${formatBnDate(form.handoverDate)}</b>, মাধ্যম: <b>${escapeHtml(blank(form.handoverMethod))}</b>।`,
     `মেয়াদ <b>১ বছর</b> — <b>${formatBnDate(form.termStart)}</b> থেকে <b>${formatBnDate(form.termEnd)}</b> পর্যন্ত।`,
-    `দ্বিতীয় পক্ষ প্রতি মাসে <b>সর্বনিম্ন ${formatBnAmount(profit)}/- টাকা</b> লাভ দেবেন, লাভ বেশি হলে বেশি হতে পারে। প্রতিটি মাসের লাভ সেই মাসের মধ্যেই জমা দিয়ে প্রমাণ দিতে হবে।`,
+    `দ্বিতীয় পক্ষ প্রতি মাসে <b>${formatBnAmount(profit)}/- টাকা</b> লাভ দেবেন। প্রতিটি মাসের লাভ সেই মাসের মধ্যেই জমা দিয়ে প্রমাণ দিতে হবে।`,
     `মেয়াদ শেষে সম্পূর্ণ মূল টাকা <b>${formatBnAmount(amount)}/- টাকা</b> ফেরত দিতে হবে, শেষ তারিখ: <b>${formatBnDate(form.returnDeadline)}</b>।`,
     `দিতে বিলম্ব হলে আগেই জানাতে হবে; ক্ষতি হলে দায় কার হবে: <b>${escapeHtml(blank(form.lossLiability, "................................................................"))}</b>`,
     `মেয়াদের আগে চুক্তি শেষ করতে হলে দুই পক্ষের লিখিত সম্মতি লাগবে। মতভেদ হলে ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটির সভায় আলোচনা করে মীমাংসা হবে।`,
@@ -199,9 +201,15 @@ function agreementClauses(form: AgreementForm): string[] {
 
 // AI-written clauses (editable) override the template when present.
 function effectiveClauses(form: AgreementForm): string[] {
+  const comment = form.extraComment.trim()
+  const commentClause = comment
+    ? [
+        `অতিরিক্ত শর্ত/মন্তব্য: <b>${escapeHtml(comment).replace(/\n/g, "<br />")}</b>`,
+      ]
+    : []
   const ai = form.aiClauses.trim()
-  if (!ai) return agreementClauses(form)
-  return ai
+  if (!ai) return [...agreementClauses(form), ...commentClause]
+  const clauses = ai
     .split(/\n+/)
     .map((line) => line.trim().replace(/^[০-৯0-9]+[.।)]\s*/, ""))
     .filter(Boolean)
@@ -214,6 +222,7 @@ function effectiveClauses(form: AgreementForm): string[] {
           .replace(/\bFDS\b/g, "ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি")
       )
     )
+  return [...clauses, ...commentClause]
 }
 
 function buildPrintHtml(form: AgreementForm, paper: "legal" | "a4"): string {
@@ -555,7 +564,7 @@ export default function InvestmentAgreement({
                   min: "0",
                   step: "1",
                 })}
-                {field("সর্বনিম্ন মাসিক লাভ (টাকা)", "monthlyProfit", {
+                {field("মাসিক লাভ (টাকা)", "monthlyProfit", {
                   type: "number",
                   min: "0",
                   step: "1",
@@ -592,6 +601,23 @@ export default function InvestmentAgreement({
                   placeholder="যেমন: ক্ষতি হলে দ্বিতীয় পক্ষ মূল টাকার দায় নেবেন"
                 />
               </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="agreement-extraComment">
+                অতিরিক্ত মন্তব্য / শর্ত (ঐচ্ছিক)
+              </Label>
+              <Textarea
+                id="agreement-extraComment"
+                value={form.extraComment}
+                onChange={(e) => set("extraComment", e.target.value)}
+                rows={2}
+                placeholder="যেমন: সর্বনিম্ন ৪০০ টাকা, এর বেশি হতে পারে — খালি রাখলে চুক্তিতে কিছু ছাপা হবে না"
+              />
+              <p className="text-xs text-muted-foreground">
+                এখানে লিখলে তা চুক্তিপত্রে অতিরিক্ত শর্ত হিসেবে ছাপা হবে এবং
+                রেকর্ডেও জমা থাকবে।
+              </p>
             </div>
 
             <div>
@@ -756,7 +782,7 @@ export default function InvestmentAgreement({
                   <p className="text-xs text-muted-foreground">
                     চুক্তির তারিখ: {formatBnDate(agreement.agreementDate)} ·
                     মেয়াদ শেষ: {formatBnDate(agreement.termEnd)} · মাসিক লাভ
-                    সর্বনিম্ন ৳{formatBnAmount(Number(agreement.monthlyProfit) || 0)}
+                    ৳{formatBnAmount(Number(agreement.monthlyProfit) || 0)}
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
