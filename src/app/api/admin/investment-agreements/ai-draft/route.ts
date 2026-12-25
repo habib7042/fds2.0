@@ -66,11 +66,11 @@ export async function POST(request: NextRequest) {
       existingClauses: clean(body.existingClauses, 6000),
     }
 
-    const prompt = `তুমি বাংলাদেশের একটি সমিতির (Friends Development Society, FDS) বিনিয়োগ চুক্তিপত্রের শর্তাবলি বাংলায় খসড়া করছো।
+    const prompt = `তুমি বাংলাদেশের একটি সমিতির (ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি) বিনিয়োগ চুক্তিপত্রের শর্তাবলি বাংলায় খসড়া করছো।
 
 নিচের তথ্য অনুযায়ী চুক্তির শর্তাবলি সুন্দর, পরিষ্কার ও আইনি ধাঁচের বাংলায় লিখে দাও:
 - চুক্তির তারিখ: ${fields.agreementDate || "(ফাঁকা)"}
-- প্রথম পক্ষ: Friends Development Society (FDS), পক্ষে ${fields.representativeName || "(ফাঁকা)"}, পদবি ${fields.representativeDesignation || "(ফাঁকা)"}
+- প্রথম পক্ষ: ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি, পক্ষে ${fields.representativeName || "(ফাঁকা)"}, পদবি ${fields.representativeDesignation || "(ফাঁকা)"}
 - দ্বিতীয় পক্ষ: ${fields.secondPartyName || "(ফাঁকা)"}, পিতা: ${fields.fatherName || "(ফাঁকা)"}, ঠিকানা: ${fields.address || "(ফাঁকা)"}
 - বিনিয়োগের পরিমাণ: ${fields.amount} টাকা (${fields.amountInWords || "কথায় লেখা নেই"})
 - হস্তান্তরের তারিখ: ${fields.handoverDate || "(ফাঁকা)"}, মাধ্যম: ${fields.handoverMethod || "(ফাঁকা)"}
@@ -84,6 +84,8 @@ ${fields.existingClauses ? `\nবর্তমান খসড়া শর্ত
 - মোট ৬-৮টি শর্ত রাখো: বিনিয়োগ ও হস্তান্তর, মেয়াদ, মাসিক লাভ, মূল টাকা ফেরত, বিলম্ব ও ক্ষতির দায়, মেয়াদের আগে শেষ করা ও মতভেদ মীমাংসা।
 - টাকার অঙ্ক বাংলা সংখ্যায় ও কথায় দুটোই রাখো।
 - যেসব তথ্য ফাঁকা, সেখানে নতুন তথ্য বানাবে না — ডট লাইন (................) রেখে দাও।
+- পুরো লেখাটা বাংলায় হবে। সমিতির নাম সবসময় বাংলায় “ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি” লিখবে — “FDS” বা ইংরেজিতে “Friends Development Society” কখনোই লিখবে না।
+- তারিখ ও সব সংখ্যা বাংলা সংখ্যায় লিখবে (যেমন: ২৫ ডিসেম্বর ২০২৬), ইংরেজি সংখ্যা ব্যবহার করবে না।
 - শিরোনাম, ভূমিকা বা ব্যাখ্যা লিখবে না; শুধু নম্বর দেওয়া শর্তগুলো দাও।`
 
     const model = process.env.GEMINI_MODEL || "gemini-2.5-flash"
@@ -131,7 +133,13 @@ ${fields.existingClauses ? `\nবর্তমান খসড়া শর্ত
       )
     }
 
-    return NextResponse.json({ text })
+    const cleanedText = text
+      .replace(/Friends Development Society\s*\(FDS\)/gi, "ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি")
+      .replace(/Friends Development Society/gi, "ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি")
+      .replace(/FDS\s*-?\s*এর/g, "ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটির")
+      .replace(/\bFDS\b/g, "ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি")
+
+    return NextResponse.json({ text: cleanedText })
   } catch (error) {
     console.error("AI agreement draft error:", error)
     return NextResponse.json(

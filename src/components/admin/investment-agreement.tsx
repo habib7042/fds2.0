@@ -153,7 +153,7 @@ const defaultForm = (): AgreementForm => {
     agreementDate: today,
     representativeName: "আহসান হাবিব",
     representativeDesignation: "অ্যাকাউন্টেন্ট",
-    secondPartyName: "Atik Ullah",
+    secondPartyName: "আতিক উল্লাহ",
     fatherName: "",
     address: "",
     nid: "",
@@ -188,12 +188,12 @@ function agreementClauses(form: AgreementForm): string[] {
   const amount = Number(form.amount) || 0
   const profit = Number(form.monthlyProfit) || 0
   return [
-    `FDS দ্বিতীয় পক্ষকে বিনিয়োগ হিসেবে <b>${formatBnAmount(amount)}/- (${amountInBanglaWords(amount)}) টাকা</b> দিল। হস্তান্তরের তারিখ: ${formatBnDate(form.handoverDate)}, মাধ্যম: ${escapeHtml(blank(form.handoverMethod))}।`,
+    `ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি দ্বিতীয় পক্ষকে বিনিয়োগ হিসেবে <b>${formatBnAmount(amount)}/- (${amountInBanglaWords(amount)}) টাকা</b> দিল। হস্তান্তরের তারিখ: ${formatBnDate(form.handoverDate)}, মাধ্যম: ${escapeHtml(blank(form.handoverMethod))}।`,
     `মেয়াদ <b>১ বছর</b> — ${formatBnDate(form.termStart)} থেকে ${formatBnDate(form.termEnd)} পর্যন্ত।`,
     `দ্বিতীয় পক্ষ প্রতি মাসে <b>সর্বনিম্ন ${formatBnAmount(profit)}/- টাকা</b> লাভ দেবেন, লাভ বেশি হলে বেশি হতে পারে। প্রতিটি মাসের লাভ সেই মাসের মধ্যেই জমা দিয়ে প্রমাণ দিতে হবে।`,
     `মেয়াদ শেষে সম্পূর্ণ মূল টাকা <b>${formatBnAmount(amount)}/- টাকা</b> ফেরত দিতে হবে, শেষ তারিখ: ${formatBnDate(form.returnDeadline)}।`,
     `দিতে বিলম্ব হলে আগেই জানাতে হবে; ক্ষতি হলে দায় কার হবে: ${escapeHtml(blank(form.lossLiability, "................................................................"))}`,
-    `মেয়াদের আগে চুক্তি শেষ করতে হলে দুই পক্ষের লিখিত সম্মতি লাগবে। মতভেদ হলে FDS-এর সভায় আলোচনা করে মীমাংসা হবে।`,
+    `মেয়াদের আগে চুক্তি শেষ করতে হলে দুই পক্ষের লিখিত সম্মতি লাগবে। মতভেদ হলে ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটির সভায় আলোচনা করে মীমাংসা হবে।`,
   ]
 }
 
@@ -205,7 +205,15 @@ function effectiveClauses(form: AgreementForm): string[] {
     .split(/\n+/)
     .map((line) => line.trim().replace(/^[০-৯0-9]+[.।)]\s*/, ""))
     .filter(Boolean)
-    .map((line) => escapeHtml(line))
+    .map((line) =>
+      escapeHtml(
+        line
+          .replace(/Friends Development Society\s*\(FDS\)/gi, "ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি")
+          .replace(/Friends Development Society/gi, "ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি")
+          .replace(/FDS\s*-?\s*এর/g, "ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটির")
+          .replace(/\bFDS\b/g, "ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি")
+      )
+    )
 }
 
 function buildPrintHtml(form: AgreementForm, paper: "legal" | "a4"): string {
@@ -234,7 +242,7 @@ function buildPrintHtml(form: AgreementForm, paper: "legal" | "a4"): string {
   h1 { text-align: center; font-size: ${isLegal ? "19pt" : "17pt"}; margin: 0 0 4pt; text-decoration: underline; }
   .date { text-align: right; margin-bottom: 10pt; }
   p { margin: 0 0 8pt; text-align: justify; }
-  ol { margin: 0 0 14pt; padding-left: 1.6em; }
+  ol { margin: 0 0 14pt; padding-left: 1.6em; list-style-type: bengali; }
   ol li { margin-bottom: 7pt; text-align: justify; }
   .signatures { margin-top: ${isLegal ? "34pt" : "26pt"}; display: flex; justify-content: space-between; gap: 2em; }
   .signatures div { flex: 1; }
@@ -246,7 +254,7 @@ function buildPrintHtml(form: AgreementForm, paper: "legal" | "a4"): string {
   <div class="stamp-space"></div>
   <h1>বিনিয়োগ চুক্তিপত্র</h1>
   <div class="date">তারিখ: ${formatBnDate(form.agreementDate)}</div>
-  <p><b>প্রথম পক্ষ:</b> Friends Development Society (FDS), পক্ষে: নাম ${escapeHtml(blank(form.representativeName))}, পদবি ${escapeHtml(blank(form.representativeDesignation))}</p>
+  <p><b>প্রথম পক্ষ:</b> ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি, পক্ষে: নাম ${escapeHtml(blank(form.representativeName))}, পদবি ${escapeHtml(blank(form.representativeDesignation))}</p>
   <p><b>দ্বিতীয় পক্ষ:</b> ${escapeHtml(blank(form.secondPartyName))}, পিতা: ${escapeHtml(blank(form.fatherName))}, ঠিকানা: ${escapeHtml(blank(form.address))}, এনআইডি: ${escapeHtml(blank(form.nid))}, মোবাইল: ${escapeHtml(blank(form.mobile))}</p>
   <ol>${clauses}</ol>
   <div class="signatures">
@@ -513,7 +521,7 @@ export default function InvestmentAgreement({
             </div>
 
             <div>
-              <p className="font-semibold text-sm mb-2 text-teal-700">প্রথম পক্ষ — FDS</p>
+              <p className="font-semibold text-sm mb-2 text-teal-700">প্রথম পক্ষ — ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 {field("প্রতিনিধির নাম", "representativeName")}
                 {field("পদবি", "representativeDesignation")}
@@ -663,7 +671,7 @@ export default function InvestmentAgreement({
             </h3>
             <p className="text-right">তারিখ: {formatBnDate(form.agreementDate)}</p>
             <p>
-              <b>প্রথম পক্ষ:</b> Friends Development Society (FDS), পক্ষে: নাম{" "}
+              <b>প্রথম পক্ষ:</b> ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি, পক্ষে: নাম{" "}
               {blank(form.representativeName)}, পদবি{" "}
               {blank(form.representativeDesignation)}
             </p>
@@ -672,7 +680,7 @@ export default function InvestmentAgreement({
               {blank(form.fatherName)}, ঠিকানা: {blank(form.address)}, এনআইডি:{" "}
               {blank(form.nid)}, মোবাইল: {blank(form.mobile)}
             </p>
-            <ol className="list-decimal pl-6 space-y-2 mt-2">
+            <ol className="pl-6 space-y-2 mt-2" style={{ listStyleType: "bengali" }}>
               {effectiveClauses(form).map((clause, i) => (
                 <li
                   key={i}
