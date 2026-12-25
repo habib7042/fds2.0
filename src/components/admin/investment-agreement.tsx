@@ -188,11 +188,11 @@ function agreementClauses(form: AgreementForm): string[] {
   const amount = Number(form.amount) || 0
   const profit = Number(form.monthlyProfit) || 0
   return [
-    `ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি দ্বিতীয় পক্ষকে বিনিয়োগ হিসেবে <b>${formatBnAmount(amount)}/- (${amountInBanglaWords(amount)}) টাকা</b> দিল। হস্তান্তরের তারিখ: ${formatBnDate(form.handoverDate)}, মাধ্যম: ${escapeHtml(blank(form.handoverMethod))}।`,
-    `মেয়াদ <b>১ বছর</b> — ${formatBnDate(form.termStart)} থেকে ${formatBnDate(form.termEnd)} পর্যন্ত।`,
+    `ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি দ্বিতীয় পক্ষকে বিনিয়োগ হিসেবে <b>${formatBnAmount(amount)}/- (${amountInBanglaWords(amount)}) টাকা</b> দিল। হস্তান্তরের তারিখ: <b>${formatBnDate(form.handoverDate)}</b>, মাধ্যম: <b>${escapeHtml(blank(form.handoverMethod))}</b>।`,
+    `মেয়াদ <b>১ বছর</b> — <b>${formatBnDate(form.termStart)}</b> থেকে <b>${formatBnDate(form.termEnd)}</b> পর্যন্ত।`,
     `দ্বিতীয় পক্ষ প্রতি মাসে <b>সর্বনিম্ন ${formatBnAmount(profit)}/- টাকা</b> লাভ দেবেন, লাভ বেশি হলে বেশি হতে পারে। প্রতিটি মাসের লাভ সেই মাসের মধ্যেই জমা দিয়ে প্রমাণ দিতে হবে।`,
-    `মেয়াদ শেষে সম্পূর্ণ মূল টাকা <b>${formatBnAmount(amount)}/- টাকা</b> ফেরত দিতে হবে, শেষ তারিখ: ${formatBnDate(form.returnDeadline)}।`,
-    `দিতে বিলম্ব হলে আগেই জানাতে হবে; ক্ষতি হলে দায় কার হবে: ${escapeHtml(blank(form.lossLiability, "................................................................"))}`,
+    `মেয়াদ শেষে সম্পূর্ণ মূল টাকা <b>${formatBnAmount(amount)}/- টাকা</b> ফেরত দিতে হবে, শেষ তারিখ: <b>${formatBnDate(form.returnDeadline)}</b>।`,
+    `দিতে বিলম্ব হলে আগেই জানাতে হবে; ক্ষতি হলে দায় কার হবে: <b>${escapeHtml(blank(form.lossLiability, "................................................................"))}</b>`,
     `মেয়াদের আগে চুক্তি শেষ করতে হলে দুই পক্ষের লিখিত সম্মতি লাগবে। মতভেদ হলে ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটির সভায় আলোচনা করে মীমাংসা হবে।`,
   ]
 }
@@ -253,17 +253,17 @@ function buildPrintHtml(form: AgreementForm, paper: "legal" | "a4"): string {
 <body>
   <div class="stamp-space"></div>
   <h1>বিনিয়োগ চুক্তিপত্র</h1>
-  <div class="date">তারিখ: ${formatBnDate(form.agreementDate)}</div>
-  <p><b>প্রথম পক্ষ:</b> ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি, পক্ষে: নাম ${escapeHtml(blank(form.representativeName))}, পদবি ${escapeHtml(blank(form.representativeDesignation))}</p>
-  <p><b>দ্বিতীয় পক্ষ:</b> ${escapeHtml(blank(form.secondPartyName))}, পিতা: ${escapeHtml(blank(form.fatherName))}, ঠিকানা: ${escapeHtml(blank(form.address))}, এনআইডি: ${escapeHtml(blank(form.nid))}, মোবাইল: ${escapeHtml(blank(form.mobile))}</p>
+  <div class="date">তারিখ: <b>${formatBnDate(form.agreementDate)}</b></div>
+  <p><b>প্রথম পক্ষ:</b> <b>ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি</b>, পক্ষে: নাম <b>${escapeHtml(blank(form.representativeName))}</b>, পদবি <b>${escapeHtml(blank(form.representativeDesignation))}</b></p>
+  <p><b>দ্বিতীয় পক্ষ:</b> <b>${escapeHtml(blank(form.secondPartyName))}</b>, পিতা: <b>${escapeHtml(blank(form.fatherName))}</b>, ঠিকানা: <b>${escapeHtml(blank(form.address))}</b>, এনআইডি: <b>${escapeHtml(blank(form.nid))}</b>, মোবাইল: <b>${escapeHtml(blank(form.mobile))}</b></p>
   <ol>${clauses}</ol>
   <div class="signatures">
     <div>প্রথম পক্ষের স্বাক্ষর: ........................<br />তারিখ: ........................</div>
-    <div>দ্বিতীয় পক্ষের স্বাক্ষর (${escapeHtml(blank(form.secondPartyName))}): ........................<br />তারিখ: ........................</div>
+    <div>দ্বিতীয় পক্ষের স্বাক্ষর (<b>${escapeHtml(blank(form.secondPartyName))}</b>): ........................<br />তারিখ: ........................</div>
   </div>
   <div class="witnesses">
-    <div>সাক্ষী ১: নাম ${escapeHtml(blank(form.witness1Name))}<br />স্বাক্ষর ........................ মোবাইল ${escapeHtml(blank(form.witness1Mobile))}</div>
-    <div>সাক্ষী ২: নাম ${escapeHtml(blank(form.witness2Name))}<br />স্বাক্ষর ........................ মোবাইল ${escapeHtml(blank(form.witness2Mobile))}</div>
+    <div>সাক্ষী ১: নাম <b>${escapeHtml(blank(form.witness1Name))}</b><br />স্বাক্ষর ........................ মোবাইল <b>${escapeHtml(blank(form.witness1Mobile))}</b></div>
+    <div>সাক্ষী ২: নাম <b>${escapeHtml(blank(form.witness2Name))}</b><br />স্বাক্ষর ........................ মোবাইল <b>${escapeHtml(blank(form.witness2Mobile))}</b></div>
   </div>
 </body>
 </html>`
@@ -669,16 +669,16 @@ export default function InvestmentAgreement({
             <h3 className="mt-5 text-center text-xl font-bold underline underline-offset-4">
               বিনিয়োগ চুক্তিপত্র
             </h3>
-            <p className="text-right">তারিখ: {formatBnDate(form.agreementDate)}</p>
+            <p className="text-right">তারিখ: <b>{formatBnDate(form.agreementDate)}</b></p>
             <p>
-              <b>প্রথম পক্ষ:</b> ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি, পক্ষে: নাম{" "}
-              {blank(form.representativeName)}, পদবি{" "}
-              {blank(form.representativeDesignation)}
+              <b>প্রথম পক্ষ:</b> <b>ফ্রেন্ডস ডেভেলপমেন্ট সোসাইটি</b>, পক্ষে: নাম{" "}
+              <b>{blank(form.representativeName)}</b>, পদবি{" "}
+              <b>{blank(form.representativeDesignation)}</b>
             </p>
             <p>
-              <b>দ্বিতীয় পক্ষ:</b> {blank(form.secondPartyName)}, পিতা:{" "}
-              {blank(form.fatherName)}, ঠিকানা: {blank(form.address)}, এনআইডি:{" "}
-              {blank(form.nid)}, মোবাইল: {blank(form.mobile)}
+              <b>দ্বিতীয় পক্ষ:</b> <b>{blank(form.secondPartyName)}</b>, পিতা:{" "}
+              <b>{blank(form.fatherName)}</b>, ঠিকানা: <b>{blank(form.address)}</b>,
+              এনআইডি: <b>{blank(form.nid)}</b>, মোবাইল: <b>{blank(form.mobile)}</b>
             </p>
             <ol className="pl-6 space-y-2 mt-2" style={{ listStyleType: "bengali" }}>
               {effectiveClauses(form).map((clause, i) => (
@@ -695,7 +695,7 @@ export default function InvestmentAgreement({
                 তারিখ: ........................
               </div>
               <div>
-                দ্বিতীয় পক্ষের স্বাক্ষর ({blank(form.secondPartyName)}):
+                দ্বিতীয় পক্ষের স্বাক্ষর (<b>{blank(form.secondPartyName)}</b>):
                 ........................
                 <br />
                 তারিখ: ........................
@@ -703,14 +703,16 @@ export default function InvestmentAgreement({
             </div>
             <div className="mt-8 grid grid-cols-2 gap-6">
               <div>
-                সাক্ষী ১: নাম {blank(form.witness1Name)}
+                সাক্ষী ১: নাম <b>{blank(form.witness1Name)}</b>
                 <br />
-                স্বাক্ষর ........................ মোবাইল {blank(form.witness1Mobile)}
+                স্বাক্ষর ........................ মোবাইল{" "}
+                <b>{blank(form.witness1Mobile)}</b>
               </div>
               <div>
-                সাক্ষী ২: নাম {blank(form.witness2Name)}
+                সাক্ষী ২: নাম <b>{blank(form.witness2Name)}</b>
                 <br />
-                স্বাক্ষর ........................ মোবাইল {blank(form.witness2Mobile)}
+                স্বাক্ষর ........................ মোবাইল{" "}
+                <b>{blank(form.witness2Mobile)}</b>
               </div>
             </div>
           </div>
